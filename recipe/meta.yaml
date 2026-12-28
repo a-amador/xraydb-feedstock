@@ -1,6 +1,5 @@
 {% set name = "XrayDB" %}
 {% set version = "4.6.2" %}
-{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
@@ -17,7 +16,7 @@ build:
 
 requirements:
   host:
-    - python >={{ python_min }}
+    - python {{ python_min }}.*
     - pip
     - setuptools >=64
   run:
@@ -32,7 +31,7 @@ requirements:
 
 test:
   requires:
-    - python >={{ python_min }}
+    - python {{ python_min }}.*
     - pip
   imports:
     - xraydb
@@ -41,9 +40,10 @@ test:
 
 about:
   home: https://github.com/xraypy/XrayDB
-  license: Public Domain
-  license_family: OTHER
-  license_file: LICENSE
+  license: MIT AND CC0-1.0
+  license_file:
+    - LICENSE
+    - python/LICENSE
   summary: 'X-rayDB: X-ray Reference Data in SQLite'
   doc_url: https://xraypy.github.io/XrayDB/
   dev_url: https://github.com/xraypy/XrayDB/
