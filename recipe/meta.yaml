@@ -11,7 +11,7 @@ source:
   sha256: 1660c79347be7de71ad587c4499ff187e0a66132d6807ee89eaada80beae1888
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: cd python && {{ PYTHON }} -m pip install . --no-deps -vv --no-build-isolation
 
@@ -26,14 +26,18 @@ requirements:
     - scipy >=1.13
     - sqlalchemy >=2.0.1
     - platformdirs
+    - pyshortcuts >=1.9.10
     - setuptools >=64
     - packaging
 
 test:
   requires:
     - python >={{ python_min }}
+    - pip
   imports:
     - xraydb
+  commands:
+    - pip check
 
 about:
   home: https://github.com/xraypy/XrayDB
